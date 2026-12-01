@@ -1,0 +1,27 @@
+<div class="page">
+  <a class="back" (click)="goBack()">← К списку</a>
+
+  @if (notFound()) {
+    <p class="status">Персонаж не найден</p>
+  } @else if (character(); as c) {
+    <div class="detail">
+      <img [src]="c.image" [alt]="c.name" class="avatar" />
+      <div>
+        <h1>{{ c.name }}</h1>
+        <dl class="props">
+          <dt>Статус</dt><dd>{{ c.status }}</dd>
+          <dt>Вид</dt><dd>{{ c.species }}</dd>
+          @if (c.type) {
+            <dt>Тип</dt><dd>{{ c.type }}</dd>
+          }
+          <dt>Пол</dt><dd>{{ c.gender }}</dd>
+          <dt>Происхождение</dt><dd>{{ c.origin.name }}</dd>
+          <dt>Локация</dt><dd>{{ c.location.name }}</dd>
+          <dt>Эпизодов</dt><dd>{{ c.episode.length }}</dd>
+        </dl>
+      </div>
+    </div>
+  } @else {
+    <p class="status">Загрузка…</p>
+  }
+</div>

@@ -1,0 +1,27 @@
+.page { max-width: 720px; margin: 40px auto; padding: 0 16px; }
+
+.back {
+  color: #4f46e5; text-decoration: none;
+  display: inline-block; margin-bottom: 20px;
+}
+
+.detail {
+  display: flex; gap: 24px; align-items: flex-start;
+
+  .avatar { width: 280px; border-radius: 12px; }
+}
+
+.props {
+  display: grid; grid-template-columns: auto 1fr;
+  gap: 8px 16px; margin: 0;
+
+  dt { color: #94a3b8; }
+  dd { margin: 0; }
+}
+
+.status { color: #64748b; }
+
+@media (max-width: 600px) {
+  .detail { flex-direction: column; }
+  .detail .avatar { width: 100%; }
+}

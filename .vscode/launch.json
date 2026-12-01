@@ -36,6 +36,23 @@
       ]
     },
     {
+      "name": "Rick and morty app: serve + debug (Chrome)",
+      "type": "chrome",
+      "request": "launch",
+      "preLaunchTask": "ng serve (06-rick-morty-app)",
+      "url": "http://localhost:4200",
+      "webRoot": "${workspaceFolder}/06-rick-morty-app",
+      "sourceMaps": true,
+      "sourceMapPathOverrides": {
+        "webpack:/*": "${webRoot}/*",
+        "webpack:///./~/*": "${webRoot}/node_modules/*"
+      },
+      "resolveSourceMapLocations": [
+        "${workspaceFolder}/06-rick-morty-app/**",
+        "!**/node_modules/**"
+      ]
+    },
+    {
       "name": "Library: attach to Chrome",
       "type": "chrome",
       "request": "attach",

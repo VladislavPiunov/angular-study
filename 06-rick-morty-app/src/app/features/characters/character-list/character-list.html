@@ -1,0 +1,37 @@
+<div class="page">
+  <h1>Персонажи Rick and Morty</h1>
+
+  <input
+    type="text"
+    class="search-input"
+    placeholder="Поиск по имени, например: Morty"
+    [formControl]="searchControl"
+  />
+
+  @if (loading()) {
+    <p class="status">Загрузка…</p>
+  } @else if (characters().length === 0) {
+    <p class="status">Никого не нашли в этой вселенной</p>
+  } @else {
+    <div class="grid">
+      @for (character of characters(); track character.id) {
+        <a class="card" [routerLink]="['/characters', character.id]">
+          <img [src]="character.image" [alt]="character.name" />
+          <div class="info">
+            <div class="name">{{ character.name }}</div>
+            <span class="badge" [class]="'badge status-' + character.status.toLowerCase()">
+              {{ character.status }}
+            </span>
+            <div class="species">{{ character.species }}</div>
+          </div>
+        </a>
+      }
+    </div>
+
+    <div class="pagination">
+      <button (click)="prevPage()" [disabled]="currentPage() === 1">← Назад</button>
+      <span>Страница {{ currentPage() }} из {{ totalPages() }}</span>
+      <button (click)="nextPage()" [disabled]="currentPage() === totalPages()">Вперёд →</button>
+    </div>
+  }
+</div>
