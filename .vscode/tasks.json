@@ -32,6 +32,70 @@
       },
       "isBackground": true,
       "problemMatcher": []
+    },
+    {
+      "label": "ng serve (05-rick-morty-search)",
+      "type": "shell",
+      "command": "ng serve",
+      "options": {
+        "cwd": "${workspaceFolder}/05-rick-morty-search"
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "typescript",
+        "pattern": "$tsc",
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "Building",
+          "endsPattern": "(Compiled successfully|compiled successfully|Application bundle generation complete)"
+        }
+      },
+      "presentation": {
+        "reveal": "silent",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "ng test (05-rick-morty-search)",
+      "type": "shell",
+      "command": "ng test",
+      "options": {
+        "cwd": "${workspaceFolder}/05-rick-morty-search"
+      },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "ng serve (06-rick-morty-app)",
+      "type": "shell",
+      "command": "ng serve",
+      "options": {
+        "cwd": "${workspaceFolder}/06-rick-morty-app"
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "typescript",
+        "pattern": "$tsc",
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "Building",
+          "endsPattern": "(Compiled successfully|compiled successfully|Application bundle generation complete)"
+        }
+      },
+      "presentation": {
+        "reveal": "silent",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "ng test (06-rick-morty-app)",
+      "type": "shell",
+      "command": "ng test",
+      "options": {
+        "cwd": "${workspaceFolder}/06-rick-morty-app"
+      },
+      "isBackground": true,
+      "problemMatcher": []
     }
   ]
 }

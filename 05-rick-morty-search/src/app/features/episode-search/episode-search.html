@@ -1,0 +1,28 @@
+<div class="page">
+  <h1>Поиск эпизодов Rick and Morty</h1>
+
+  <input
+    type="text"
+    class="search-input"
+    placeholder="Начните вводить название, например: Pilot"
+    [formControl]="searchControl"
+  />
+
+  @if (loading()) {
+    <p class="status">Загрузка…</p>
+  } @else if (searched() && episodes().length === 0) {
+    <p class="status">Ничего не найдено</p>
+  }
+
+  <ul class="results">
+    @for (episode of episodes(); track episode.id) {
+      <li class="episode-card">
+        <span class="code">{{ episode.episode }}</span>
+        <div>
+          <div class="name">{{ episode.name }}</div>
+          <div class="date">Дата выхода: {{ episode.air_date }}</div>
+        </div>
+      </li>
+    }
+  </ul>
+</div>
